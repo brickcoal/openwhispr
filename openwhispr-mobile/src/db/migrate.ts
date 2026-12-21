@@ -400,6 +400,7 @@ export function runMigrations(): void {
   addColumnIfMissing('notes', 'push_retry_at', 'TEXT');
   const needsTranscriptRepush = !columnExists('notes', 'recording_started_at');
   addColumnIfMissing('notes', 'recording_started_at', 'INTEGER');
+  addColumnIfMissing('notes', 'summary_status', 'TEXT');
   addColumnIfMissing('transcript_segments', 'untimed', 'INTEGER NOT NULL DEFAULT 0');
   // Builds before this column uploaded a line with no speaker as the user's microphone, and no
   // line with a time. Such a note still holds its unlabelled lines here, so its transcript is
